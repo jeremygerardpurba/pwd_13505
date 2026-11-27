@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xml:lang="id" lang="id">
+<head>
+    <title>jQuery Hover</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            type="text/javascript"></script>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 40px;
+        }
+        #kartu {
+            width: 250px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: white;
+            border: 2px solid #cccccc;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        #kartu h2 {
+            color: #333333;
+        }
+        #kartu p {
+            color: #666666;
+        }
+    </style>
+    <script type="text/javascript">
+    //<![CDATA[
+    $(document).ready(function() {
+
+        // 1. Pilih elemen dengan id "kartu" dan gunakan event hover()
+
+        $("#kartu").hover(function() {
+
+            // 2. Buat fungsi ketika mouse diarahkan ke kartu
+
+            // 3. Gunakan $(this).css() untuk mengubah:
+            // - Warna background menjadi hijau muda (#d1ffd1)
+            // - Warna border menjadi hijau
+            // - Ukuran kartu menjadi sedikit lebih besar (scale 1.05)
+
+            $(this).css({
+                "background-color": "#d1ffd1",
+                "border-color": "green",
+                "transform": "scale(1.05)"
+            });
+
+            // 4. Gunakan $("#status").text() untuk mengubah
+            // teks menjadi "Mouse berada di atas kartu!"
+
+            $("#status").text("Mouse berada di atas kartu!");
+
+        }, function() {
+
+            // 5. Buat fungsi ketika mouse meninggalkan kartu
+
+            // 6. Gunakan $(this).css() untuk mengembalikan:
+            // - Warna background menjadi putih
+            // - Warna border menjadi #cccccc
+            // - Ukuran kartu menjadi normal (scale 1)
+
+            $(this).css({
+                "background-color": "white",
+                "border-color": "#cccccc",
+                "transform": "scale(1)"
+            });
+
+            // 7. Gunakan $("#status").text() untuk mengubah
+            // teks menjadi "Arahkan mouse ke kartu!"
+
+            $("#status").text("Arahkan mouse ke kartu!");
+
+        });
+
+    });
+    //]]>
+    </script>
+</head>
+
+<body>
+    <h1>Contoh jQuery Hover</h1>
+    <p id="status">Arahkan mouse ke kartu!</p>
+    <div id="kartu">
+        <h2>Informasi Perpustakaan</h2>
+        <p>Nama: Perpustakaan UAJY</p>
+        <p>Layanan: Peminjaman Buku</p>
+        <p>Jam Operasional: 08.00 - 16.00</p>
+    </div>
+</body>
+</html>
