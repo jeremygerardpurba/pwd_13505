@@ -1,0 +1,235 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FUTSAL HUB - Reservasi Lapangan Futsal Jogja</title>
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" />
+<link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="Futsal Hub" /><span>Futsal<br />Hub</span></a>
+    <div class="menu">
+      <a href="#home" class="active">Home</a>
+      <a href="#fields">Fields</a>
+      <a href="#reservations">Reservations</a>
+      <a href="#contact">Contact</a>
+      <a href="#profile" id="navProfile" class="hide">Profile</a>
+      <a href="#admin" id="navAdmin" class="hide">Admin</a>
+      <a href="login.html" id="navLogin">Login</a>
+      <a href="#" id="navLogout" class="hide">Logout (<span id="navName"></span>)</a>
+      <a href="#availability" class="btn btn-blue">Book Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO + BOOKER -->
+<div class="hero" id="home">
+  <div class="container" style="position:relative;height:100%;min-height:430px">
+    <div class="hero-text">
+      <h1>Borek Yuk! - Book Your<br />Futsal Field Online</h1>
+      <p>Futsal field reservation website in Yogyakarta (Jogja)</p>
+    </div>
+    <div class="booker">
+      <h3>Choose Date &amp; Time</h3>
+      <div class="brow">
+        <div class="fld"><label for="bkDate">Calendar</label><input type="date" id="bkDate" /></div>
+        <div class="fld"><label for="bkStart">Start time</label><select id="bkStart"></select></div>
+        <div class="fld"><label for="bkDur">Duration</label>
+          <select id="bkDur">
+            <option value="1">1 Hour</option><option value="2" selected="selected">2 Hours</option>
+            <option value="3">3 Hours</option><option value="4">4 Hours</option>
+          </select></div>
+        <div class="fld"><label for="bkField">Field selection</label><select id="bkField"></select></div>
+        <button type="button" id="bkBtn" class="btn btn-orange">Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="after-hero"></div>
+
+<div class="container">
+
+  <!-- FIELD LIST + RECENT BOOKINGS -->
+  <div class="grid2">
+    <section id="fields">
+      <div class="row-between"><h2>Field List</h2>
+        <div class="geo">
+          <span id="geoStatus" class="muted">Aktifkan lokasi untuk melihat lapangan terdekat.</span>
+          <button type="button" id="geoBtn" class="btn btn-blue btn-sm">&#9906; Lapangan Terdekat</button>
+        </div>
+      </div>
+      <div id="fieldList" class="fgrid"></div>
+    </section>
+    <aside>
+      <h2>Recent Bookings</h2>
+      <div class="card">
+        <table class="rtable">
+          <thead><tr><th>User</th><th>Booking</th><th>Payment</th></tr></thead>
+          <tbody id="recentBody"><tr><td colspan="3" class="muted">Memuat...</td></tr></tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+
+  <!-- AVAILABILITY + PAYMENT -->
+  <div class="grid2 rev" id="availability">
+    <section>
+      <div class="promo">
+        <h3>Promotions</h3>
+        <p>Dapatkan diskon spesial untuk reservasi pertama Anda di Futsal Hub Jogja. Main bareng, bayar patungan!</p>
+        <a href="#reservations" class="btn btn-orange btn-sm">Discount &#8250;</a>
+        <span class="off">OFF</span>
+        <img src="images/ball.svg" alt="" />
+      </div>
+      <div class="row-between"><h2>Availability Calendar</h2>
+        <div class="arrows"><button type="button" id="calPrev">&#8249;</button> <button type="button" id="calNext">&#8250;</button></div>
+      </div>
+      <div class="card scroll">
+        <p class="muted" id="calTitle" style="margin:0 0 8px"></p>
+        <table class="cal"><thead id="calHead"></thead><tbody id="calBody"></tbody></table>
+        <div class="legend"><span><i style="background:#2d9a3f"></i>Tersedia</span><span><i style="background:#fde0e0"></i>Sudah dipesan</span><span><i style="background:#d92d2d"></i>Penuh</span><span><i style="background:#e3e5ea"></i>Lewat</span></div>
+        <p class="muted" style="margin:8px 0 0">Klik sel kalender untuk memilih lapangan &amp; tanggal.</p>
+      </div>
+    </section>
+    <aside id="summaryBox">
+      <h2>Payment Options</h2>
+      <div class="paygrid" id="payTiles">
+        <div class="paytile qris sel" data-method="qris">QRIS</div>
+        <div class="paytile gopay" data-method="gopay">gopay</div>
+        <div class="paytile ovo" data-method="ovo">OVO</div>
+        <div class="paytile bank" data-method="bank">BANK<br />TRANSFER</div>
+      </div>
+      <button type="button" id="confirmBtn" class="btn btn-orange confirm">Confirm Reservation</button>
+      <div class="summary">
+        <div><span>Selected</span><b id="sumField">-</b></div>
+        <div><span>Date</span><b id="sumDate">-</b></div>
+        <div><span>Time</span><b id="sumTime">-</b></div>
+        <div><span>Total</span><b id="sumTotal">Rp 0</b></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MY RESERVATIONS (CRUD #1) -->
+  <section id="reservations" style="margin-bottom:34px">
+    <h2>My Reservations</h2>
+    <div class="card">
+      <div id="resLogin" class="muted">Silakan <a href="login.html"><b>login</b></a> atau <a href="pendaftaran.html"><b>daftar</b></a> untuk melihat &amp; mengelola reservasi Anda.</div>
+      <div id="resBox" class="hide">
+        <div class="scroll">
+          <table class="dtable">
+            <thead><tr><th>ID</th><th>Field</th><th>Date</th><th>Time</th><th>Total</th><th>Method</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="resBody"></tbody>
+          </table>
+        </div>
+        <div id="editPanel" class="panel hide">
+          <h3 style="font-size:22px;margin-bottom:10px">Ubah Reservasi #<span id="eId"></span></h3>
+          <div class="form-grid">
+            <div><label for="eDate">Tanggal</label><input type="date" id="eDate" /></div>
+            <div><label for="eField">Lapangan</label><select id="eField"></select></div>
+            <div><label for="eStart">Jam mulai</label><select id="eStart"></select></div>
+            <div><label for="eDur">Durasi</label>
+              <select id="eDur"><option value="1">1 jam</option><option value="2">2 jam</option><option value="3">3 jam</option><option value="4">4 jam</option></select></div>
+            <div><label for="eMethod">Metode bayar</label>
+              <select id="eMethod"><option value="qris">QRIS</option><option value="gopay">GoPay</option><option value="ovo">OVO</option><option value="bank">Bank Transfer</option></select></div>
+            <div style="display:flex;gap:8px;align-items:end"><button type="button" id="eSave" class="btn btn-blue">Simpan</button><button type="button" id="eClose" class="btn btn-ghost">Tutup</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="hide" style="margin-bottom:34px">
+    <h2>My Profile</h2>
+    <div class="card">
+      <form id="profileForm" action="index.php" method="post">
+        <div class="form-grid">
+          <div><label for="pName">Nama lengkap</label><input type="text" id="pName" /></div>
+          <div><label for="pEmail">Email (tidak dapat diubah)</label><input type="text" id="pEmail" readonly="readonly" /></div>
+          <div><label for="pPhone">No. Telepon</label><input type="text" id="pPhone" /></div>
+          <div><label for="pAddress">Alamat</label><input type="text" id="pAddress" /></div>
+          <div><label for="pLat">Latitude</label><input type="text" id="pLat" /></div>
+          <div><label for="pLng">Longitude</label><input type="text" id="pLng" /></div>
+          <div class="full"><button type="button" id="pGeo" class="btn btn-ghost btn-sm">&#9906; Gunakan lokasi saya saat ini</button> <span id="pGeoMsg" class="muted"></span></div>
+          <div><label for="pCur">Password saat ini (jika ganti password)</label><input type="password" id="pCur" autocomplete="current-password" /></div>
+          <div><label for="pNew">Password baru</label><input type="password" id="pNew" autocomplete="new-password" /></div>
+          <div class="full"><button type="submit" class="btn btn-blue">Simpan Profil</button></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="admin" class="hide" style="margin-bottom:34px">
+    <h2>Admin Panel</h2>
+    <div class="tabs" id="adminTabs">
+      <button type="button" class="tab on" data-tab="bookings">Semua Reservasi</button>
+      <button type="button" class="tab" data-tab="fields">Kelola Lapangan</button>
+      <button type="button" class="tab" data-tab="users">Pengguna</button>
+    </div>
+    <div class="card" id="tabBookings"><div class="scroll"><table class="dtable">
+      <thead><tr><th>ID</th><th>User</th><th>Field</th><th>Date</th><th>Time</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+      <tbody id="aBookBody"></tbody></table></div></div>
+    <div class="card hide" id="tabFields">
+      <div class="scroll"><table class="dtable">
+        <thead><tr><th>Kode</th><th>Nama</th><th>Tipe</th><th>Lokasi</th><th>Harga/jam</th><th>Aktif</th><th></th></tr></thead>
+        <tbody id="aFieldBody"></tbody></table></div>
+      <div class="panel">
+        <h3 style="font-size:22px;margin-bottom:10px" id="aFormTitle">Tambah Lapangan</h3>
+        <form id="aForm" action="index.php" method="post">
+          <div class="form-grid">
+            <div><input type="text" id="aId" style="display:none" /><label for="aCode">Kode (A-E...)</label><input type="text" id="aCode" /></div>
+            <div><label for="aName">Nama lapangan</label><input type="text" id="aName" /></div>
+            <div><label for="aType">Tipe</label><select id="aType"><option>Indoor Pro</option><option>Rooftop Spots</option><option>Outdoor Spots</option></select></div>
+            <div><label for="aLoc">Lokasi</label><input type="text" id="aLoc" /></div>
+            <div><label for="aPrice">Harga per jam (Rp)</label><input type="text" id="aPrice" /></div>
+            <div><label for="aCap">Kapasitas</label><input type="text" id="aCap" /></div>
+            <div><label for="aLat">Latitude</label><input type="text" id="aLat" /></div>
+            <div><label for="aLng">Longitude</label><input type="text" id="aLng" /></div>
+            <div><label for="aActive">Status</label><select id="aActive"><option value="1">Aktif</option><option value="0">Nonaktif</option></select></div>
+            <div style="display:flex;gap:8px;align-items:end"><button type="submit" class="btn btn-blue">Simpan</button><button type="button" id="aReset" class="btn btn-ghost">Reset</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="card hide" id="tabUsers"><div class="scroll"><table class="dtable">
+      <thead><tr><th>ID</th><th>Nama</th><th>Email</th><th>Telepon</th><th>Role</th><th>Reservasi</th><th></th></tr></thead>
+      <tbody id="aUserBody"></tbody></table></div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <div class="form-grid">
+        <div><b>Futsal Hub Jogja</b><br /><span class="muted">Jl. Affandi, Condongcatur, Sleman, D.I. Yogyakarta</span></div>
+        <div><b>Jam operasional</b><br /><span class="muted">Setiap hari 08:00 - 22:00 WIB</span></div>
+        <div><b>WhatsApp</b><br /><span class="muted">0812-3456-7890</span></div>
+        <div><b>Email</b><br /><span class="muted">halo@futsalhub.id</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="container">
+    <div class="fcols">
+      <div><h4 class="cond">Futsal Hub</h4><a href="#fields">Futsal Field</a><a href="#reservations">Reservations</a><a href="#availability">Bank Transfer</a></div>
+      <div><h4 class="cond">Pages</h4><a href="#availability">Summary</a><a href="#fields">Fields</a><a href="#contact">Contact</a></div>
+      <div><h4 class="cond">Links</h4><a href="#home">About</a><a href="#contact">Contact Us</a><a href="pendaftaran.html">Pendaftaran</a></div>
+      <div><h4 class="cond">Social Links</h4><div class="socials"><span>X</span><span>f</span><span>ig</span><span>&#9654;</span></div></div>
+    </div>
+    <div class="copy"><span>Copyright &#169; FUTSAL HUB Jogja</span><span>Version 1.0</span></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script type="text/javascript" src="js/main.js"></script>
+</body>
+</html>

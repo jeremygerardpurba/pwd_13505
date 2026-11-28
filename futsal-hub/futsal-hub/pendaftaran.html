@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pendaftaran - FUTSAL HUB Jogja</title>
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" />
+<link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+<body class="auth-body">
+<div class="auth-card">
+  <a class="brand" href="index.html"><img src="images/logo.svg" alt="Futsal Hub" /><span>Futsal<br />Hub</span></a>
+  <h2>Pendaftaran</h2>
+  <p class="sub">Buat akun baru untuk mulai reservasi</p>
+  <div id="authMsg" class="msg hide"></div>
+  <form id="regForm" action="pendaftaran.php" method="post" class="stack">
+    <div>
+      <div>
+        <label for="name">Nama Lengkap</label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="Nama lengkap" />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email" autocomplete="email" placeholder="nama@email.com" />
+      </div>
+      <div>
+        <label for="phone">No. Telepon / WhatsApp</label>
+        <input type="text" id="phone" name="phone" autocomplete="tel" placeholder="08xxxxxxxxxx" />
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Min. 8 karakter, huruf &amp; angka" />
+        <div class="strength"><i id="strengthBar"></i></div>
+      </div>
+      <div>
+        <label for="confirm">Konfirmasi Password</label>
+        <input type="password" id="confirm" name="confirm" autocomplete="new-password" placeholder="Ulangi password" />
+      </div>
+      <button type="submit" id="regBtn" class="btn btn-orange" style="width:100%">Daftar</button>
+    </div>
+  </form>
+  <p class="auth-foot">Sudah punya akun? <a href="login.html">Login</a></p>
+</div>
+<script type="text/javascript" src="js/auth.js"></script>
+</body>
+</html>
